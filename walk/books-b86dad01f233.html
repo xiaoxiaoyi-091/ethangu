@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leon Vasari | Film Archive</title>
+<style>
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(walk/book-77fefe8ca19b.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(walk/book-48bc8861b9b2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(walk/book-62981321d9a3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(walk/book-f6569affd74d.woff2) format('woff2');
+  unicode-range: U+3044, U+304b-304c, U+304f-3050, U+3057-3058, U+305f-3062, U+306a, U+306e, U+308b, U+3092, U+3099, U+4e00, U+4e88-4e89, U+4f5c, U+518d, U+523b, U+5348, U+544a, U+54c1, U+5869, U+590f, U+5ba2, U+5bdf, U+5d50, U+5ddd, U+5f8c, U+61b6, U+6226, U+623b, U+6249, U+6620, U+6700, U+6b63, U+6f6e, U+706f-7070, U+751f, U+753b, U+76e3, U+7763, U+7dd1, U+7de8, U+8005, U+843d, U+898b, U+89a7, U+89b3, U+8a18, U+8c37, U+8d64, U+9053, U+9577, U+9589, U+958b, U+9593, U+9752, U+9759, U+9ce5;
+}
+@font-face {
+  font-family: 'Noto Sans JP Big';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(walk/book-eefc78957ad1.woff2) format('woff2');
+  unicode-range: U+306e, U+61b6, U+6620, U+753b, U+8a18;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(walk/book-61c10dc977db.woff2) format('woff2');
+  unicode-range: U+3044, U+304b-304c, U+304f-3050, U+3057-3058, U+305f-3062, U+306a, U+306e, U+308b, U+3092, U+3099, U+4e00, U+4e88-4e89, U+4f5c, U+518d, U+523b, U+5348, U+544a, U+54c1, U+5869, U+590f, U+5ba2, U+5bdf, U+5d50, U+5ddd, U+5f8c, U+61b6, U+6226, U+623b, U+6249, U+6620, U+6700, U+6b63, U+6f6e, U+706f-7070, U+751f, U+753b, U+76e3, U+7763, U+7dd1, U+7de8, U+8005, U+843d, U+898b, U+89a7, U+89b3, U+8a18, U+8c37, U+8d64, U+9053, U+9577, U+9589, U+958b, U+9593, U+9752, U+9759, U+9ce5;
+}
+
+:root {
+  --paper:#ece8e0; --sheet:#f3f0ea; --ink:#141414; --muted:#6d6a63;
+  --cobalt:#1f3fb0; --rule:rgb(20 20 20 / .9); --ease:cubic-bezier(.2,.8,.2,1);
+  --H:min(47vh,33vw); --cy:41%; --inset:36px; --bar:76px;
+  --sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --cap:calc(var(--cy) + var(--H) / 2 + 4.2vh);
+  --name:46px;
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+[hidden] { display:none !important }
+html, body, main { margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none }
+body { color:var(--ink); background:var(--paper); font:500 16px/1.3 var(--sans); user-select:none; -webkit-font-smoothing:antialiased }
+button, a { padding:0; color:inherit; background:none; font:inherit; border:none; text-decoration:none; cursor:pointer; touch-action:manipulation }
+h1, h2, p { margin:0 }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+button { min-height:28px; transition:scale .28s var(--ease),color .28s var(--ease),background-color .28s var(--ease) }
+button:active { scale:.94 }
+main { touch-action:none }
+.lbl { font:600 11px/1.2 var(--sans); text-transform:uppercase; white-space:nowrap }
+.box { display:inline-flex; align-items:center; min-height:26px; padding:2px 9px; border:1px solid currentColor }
+.box:hover, .watch:hover { color:var(--sheet); background:var(--cobalt); border-color:var(--cobalt) }
+.bar, footer { position:fixed; display:flex; justify-content:space-between; align-items:center; inset-inline:var(--inset); color:var(--cobalt); z-index:30 }
+.bar { top:0; height:var(--bar) }
+.brand, nav, .lounge, .header-left { display:flex; align-items:center }
+.brand { gap:16px; min-height:30px; color:var(--cobalt) }
+.brand::before { content:""; width:40px; height:1px; background:currentColor; order:1 }
+.brand span { order:2 }
+.header-left { gap:32px }
+.lounge { gap:8px }
+nav { gap:34px }
+.burger { width:28px; display:grid; align-content:center; justify-items:center; gap:8px }
+.burger::before, .burger::after { content:""; width:26px; height:1.5px; background:currentColor; transition:transform .35s var(--ease) }
+.burger:hover::before { transform:translateY(-2px) }
+.burger:hover::after { transform:translateY(2px) }
+nav button:not(.burger):hover, footer a:hover, .lounge:hover { text-decoration:underline; text-underline-offset:4px }
+.kanji { position:fixed; z-index:1; writing-mode:vertical-rl; font:800 180px/1.02 "Noto Sans JP Big","Noto Sans JP",sans-serif; color:transparent;
+  background:radial-gradient(circle at 50% 50%,rgba(64,82,138,.55) 0 36%,transparent 40%) 0 0/3px 3px,rgba(110,122,160,.26);
+  background-clip:text; -webkit-background-clip:text; pointer-events:none; white-space:nowrap }
+.kanji.left { top:13vh; left:2.4vw; transform-origin:left top }
+.kanji.right { top:9vh; right:2.4vw; transform-origin:right top }
+.floor { position:fixed; left:50%; transform:translateX(-50%); top:calc(var(--cy) + var(--H) * .47);
+  width:min(96vw,var(--H) * 3.6); height:calc(var(--H) * .26);
+  background:radial-gradient(50% 50% at 50% 40%,rgba(40,32,20,.30),rgba(40,32,20,.10) 55%,transparent 72%) }
+.shelf { position:fixed; z-index:10; top:calc(var(--cy) - var(--H) / 2 - 50px); width:100%; height:calc(var(--H) + 100px); perspective:1400px; touch-action:none }
+.stage, .tape { position:absolute; width:0; height:0; transform-style:preserve-3d }
+.stage { left:50%; top:50% }
+.tape { transform-origin:0 0 }
+.sp, .cv { position:absolute; top:calc(var(--H) / -2); height:var(--H); backface-visibility:hidden;
+  border-radius:2px; background-repeat:no-repeat; cursor:pointer; }
+.sp { width:var(--ws); left:calc(var(--ws) / -2); transform:translateZ(calc(var(--d) / 2)) }
+.cv { width:var(--d); left:calc(var(--d) / -2); transform:rotateY(90deg) translateZ(calc(var(--ws) / 2));
+  box-shadow:0 34px 60px -30px rgba(20,16,10,.6) }
+.sp::after, .cv::after { content:""; position:absolute; inset:0; border-radius:inherit; background:#000; opacity:var(--shade,0) }
+.play { position:fixed; width:42px; height:42px; border-radius:50%; z-index:13; display:grid; place-content:center;
+  left:calc(50% - var(--d) / 2 - 6px); top:calc(var(--cy) + var(--H) * .36);
+  border:1px solid var(--cobalt); background:rgb(236 232 224 / .8); color:var(--cobalt) }
+.play::after { content:""; width:12px; height:14px; margin-left:3px; clip-path:polygon(0 0,100% 50%,0 100%); background:currentColor }
+.caption { position:fixed; left:50%; transform:translateX(-50%); top:var(--cap); z-index:14; display:grid; justify-items:center; gap:10px; text-align:center; pointer-events:none }
+.caption > i { width:18px; height:1px; background:var(--cobalt) }
+.capline { display:grid; width:min(80vw,640px); overflow:hidden; color:var(--cobalt); line-height:1.25 }
+.capline span { grid-area:1/1; white-space:nowrap }
+.name { font-size:var(--name); font-weight:600; line-height:1.12 }
+.year { font-size:11px; font-weight:500; color:var(--ink) }
+.arrow { position:fixed; z-index:18; top:calc(var(--cap) + .56 * var(--name)); margin-top:-22px; width:44px; height:44px; display:grid; place-items:center; color:var(--cobalt) }
+.arrow svg, .lounge svg { transition:transform .4s var(--ease) }
+.prev { right:calc(50% + min(19vw,250px) - 22px) }
+.next { left:calc(50% + min(19vw,250px) - 22px) }
+.prev:hover svg, .lounge:hover svg { transform:translateX(-4px) }
+.next:hover svg { transform:translateX(4px) }
+.timeline { position:fixed; z-index:20; color:var(--cobalt); height:40px; inset-inline:var(--inset); bottom:64px; cursor:pointer; touch-action:none }
+.timeline::before { content:""; position:absolute; left:0; right:0; top:12px; height:1px; background:currentColor; opacity:.75 }
+.tick { position:absolute; font-size:11px; top:12.5px; font-weight:500; height:0; font-style:normal }
+.tick::before { content:""; position:absolute; width:1px; height:7px; background:currentColor; transform:translateY(-50%); opacity:.4 }
+.tick.major::before { height:13px; opacity:.75 }
+.tick span { position:absolute; transform:translateX(-50%); top:12px }
+.tick:first-child span { transform:none }
+.tick:nth-child(36) span { transform:translateX(-100%) }
+.dot { position:absolute; width:9px; height:9px; top:8px; margin-left:-4px; background:currentColor; border-radius:50% }
+footer { bottom:21px }
+footer a { display:inline-flex; align-items:center; min-width:24px; justify-content:center; height:26px }
+.grain { position:fixed; inset:0; pointer-events:none; z-index:40; opacity:.6; mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' width='220' height='220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Cpath fill='black' filter='url(%23n)' d='M0 0h220v220H0z'/%3E%3C/svg%3E") }
+.detail, .panel { position:fixed; inset:0; z-index:60; background:var(--sheet); color:var(--ink) }
+.detail .bar, .panel .bar { color:var(--ink); background:var(--sheet) }
+.spread { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4vw; padding:110px 6vw 56px 7vw; overflow:auto; overscroll-behavior:contain }
+.copy { display:grid; gap:18px; max-width:520px }
+.line { overflow:hidden; padding-block:3px; margin-block:-3px }
+.line > * { display:block }
+.sub, .copy h2 { color:var(--cobalt) }
+.copy h2 { font:600 72px/1.04 var(--sans); text-wrap:balance }
+.meta { color:var(--muted); font-size:13px }
+.synopsis, .credit { font:400 17px/1.5 var(--serif); max-width:42ch }
+.credit { font-style:italic; color:var(--muted) }
+.credit span { margin-left:7px; font:500 12px/1.4 var(--sans); white-space:nowrap }
+.watch { height:44px; border:1px solid currentColor; color:var(--cobalt); padding:0 20px }
+.poster { height:min(78vh,100vh - 166px); width:100%; justify-self:center }
+.panel .content { position:absolute; inset:var(--bar) 0 0; overflow:auto; padding:4vh max(8vw,var(--inset)) 48px; overscroll-behavior:contain }
+.content h2, .content .menu-entry { display:block; color:var(--cobalt); font-size:52px; line-height:1.15; font-weight:600; margin-bottom:28px }
+.content p { max-width:44ch; font:400 24px/1.45 var(--serif); margin-bottom:25px }
+.content .entry { width:100%; display:flex; align-items:baseline; gap:30px; padding:10px 0; border-top:1px solid rgb(20 20 20 / .3); text-align:left; font-size:23px }
+.content .entry span { margin-left:auto; color:var(--muted); font-size:14px }
+.content button:hover { color:var(--cobalt); text-decoration:underline; text-underline-offset:4px }
+.preview { position:fixed; inset:0; z-index:80; background:#101010; color:var(--sheet); display:grid; place-items:center }
+.preview .exit { position:absolute; right:var(--inset); top:24px; z-index:2 }
+.cinema { position:relative; isolation:isolate; width:min(100vw,172vh); height:min(49vw,86vh); overflow:hidden; background:black }
+.cinema-art { position:absolute; width:100%; top:50%; transform:translateY(-50%); z-index:-2; background-repeat:no-repeat }
+.cinema::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(transparent 25%,rgb(0 0 0 / .8)) }
+.cinema header { position:absolute; bottom:12%; left:8%; right:8%; overflow:hidden }
+.cinema h2 { font-size:54px; line-height:1; margin-top:8px }
+.cinema b { position:absolute; bottom:0; width:100%; height:3px; background:var(--sheet); transform-origin:left }
+.cursor { display:none; pointer-events:none; position:fixed; z-index:100; top:0; left:0; width:58px; height:58px; margin:-29px 0 0 -29px; place-items:center }
+@media (pointer:fine) and (min-width:768px) {
+  .pointing * { cursor:none !important }
+  .pointing .cursor { display:grid }
+  .cursor::before,.cursor::after,.cursor span { grid-area:1/1 }
+  .cursor::before { content:""; width:100%; height:100%; border-radius:50%; border:1.5px solid var(--ink); transition:transform .5s var(--ease),background-color .4s,border-color .4s }
+  .cursor::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--ink); transition:transform .4s var(--ease) }
+  .cursor span { color:white; text-align:center; transform:scale(0); transition:transform .45s var(--ease) }
+  .cursor.open::before { background:var(--cobalt); border-color:var(--cobalt); transform:scale(1.75) }
+  .cursor.open::after, .cursor.btn::after { transform:scale(0) }
+  .cursor.open span { z-index:1; transform:scale(1) }
+  .cursor.spine::before { transform:scale(.72) }
+  .cursor.btn::before { transform:scale(.55) }
+  .preview:not([hidden]) ~ .cursor::before { border-color:white }
+}
+@media (max-width:1220px) {
+  :root { --name:36px }
+  .copy h2 { font-size:54px }
+}
+@media (min-width:768px) and (max-width:1040px) {
+  :root { --name:30px }
+  .prev { right:calc(50% + 170px) }
+  .next { left:calc(50% + 170px) }
+  nav { gap:20px }
+  .copy h2 { font-size:48px }
+}
+@media (max-width:767px) {
+  :root { --H:min(68vw,40svh); --cy:43%; --inset:16px; --bar:60px; --name:27px }
+  .kanji { opacity:.8 }
+  nav button:not(.burger) { display:none }
+  .header-left { gap:18px }
+  .brand { gap:9px }
+  .brand::before { width:22px }
+  .arrow { top:auto; bottom:118px }
+  .prev { left:8px; right:auto }
+  .next { right:8px; left:auto }
+  .capline { width:min(100vw - 28px,560px) }
+  .timeline { bottom:54px }
+  .tick:nth-child(10n+6):not(:nth-child(36)) span { display:none }
+  footer { bottom:15px }
+  .spread { display:flex; flex-direction:column; gap:28px; align-items:stretch; padding:74px 7vw 40px }
+  .poster { order:-1; flex:none; height:46svh }
+  .copy { max-width:none; gap:14px }
+  .copy h2 { font-size:42px }
+  .cinema h2, .content h2, .content .menu-entry { font-size:32px }
+  .content .entry { gap:12px; font-size:18px }
+  .content .entry span { display:none }
+  .content p { font-size:20px }
+}
+@media (max-width:375px) {
+  .header-left { gap:12px }
+  .lounge { gap:4px }
+  .lounge svg { width:16px }
+  .brand { gap:5px }
+  .brand::before { width:15px }
+}
+@media (max-height:740px) {
+  :root { --cap:calc(var(--cy) + var(--H) / 2 + 4vh) }
+  .caption { gap:7px }
+  .timeline { bottom:43px }
+  footer { bottom:8px }
+}
+@media (max-width:767px) and (max-height:740px) {
+  :root { --cy:39%; --H:min(68vw,38svh) }
+  .arrow { bottom:91px }
+}
+@media (max-height:620px) {
+  :root { --H:min(38vh,53vw); --cy:38%; --name:27px; --bar:54px }
+  .copy { gap:12px }
+  .copy h2 { font-size:38px }
+  .spread { padding-block:70px 24px }
+}
+@media (max-height:480px) {
+  :root { --H:39vh; --cy:37%; --name:22px; --bar:42px; --inset:16px }
+  .caption { gap:4px }
+  .caption > i, footer { display:none }
+  .timeline { bottom:8px }
+  .arrow { top:calc(var(--cap) + 15px); bottom:auto }
+  .prev { left:9vw }
+  .next { right:9vw }
+  .play { width:32px; height:32px }
+  .spread { padding-block:56px 24px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important } }
+</style>
+</head>
+<body>
+<main>
+  <header class="bar lbl">
+    <div class="header-left">
+      <button class="lounge" hidden><svg width="24" height="12" viewBox="0 0 24 12" stroke="currentColor" stroke-width="1.2" fill="none"><path d="M6 1L1 6l5 5M1 6h23"/></svg>Bookshelf</button>
+      <button class="brand" aria-label="Leon Vasari Film Archive">LEON VASARI<span>FILM ARCHIVE</span></button>
+    </div>
+    <nav>
+      <button data-panel="Films">FILMS</button>
+      <button data-panel="About">ABOUT</button>
+      <button data-panel="Journal">JOURNAL</button>
+      <button data-panel="Menu" class="burger" aria-label="Menu"></button>
+    </nav>
+  </header>
+  <div class="kanji left" lang="ja" aria-hidden="true">映画</div>
+  <div class="kanji right" lang="ja" aria-hidden="true">の記憶</div>
+  <div class="floor"></div>
+  <section class="shelf" aria-label="VHS collection">
+    <div class="stage" aria-hidden="true"></div>
+  </section>
+  <button class="play" aria-label="Open film details"></button>
+  <div class="caption" aria-live="polite">
+    <h1 class="capline name"></h1>
+    <p class="capline lbl subtitle"></p>
+    <i></i>
+    <p class="capline year"></p>
+  </div>
+  <button class="arrow prev" aria-label="Previous film"><svg width="24" height="12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 1L1 6l5 5M1 6h23"/></svg></button>
+  <button class="arrow next" aria-label="Next film"><svg width="24" height="12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 1l5 5-5 5M23 6H0"/></svg></button>
+  <div class="timeline" tabindex="0" role="slider" aria-label="Film year" aria-valuemin="1958" aria-valuemax="1989"><div class="dot"></div></div>
+  <footer class="lbl"><span>&copy; LEON VASARI. ALL RIGHTS RESERVED.</span>
+    <span><a target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" class="fb">FB</a> / <a target="_blank" rel="noopener noreferrer" aria-label="Share on X" class="tw">TW</a></span>
+  </footer>
+  <div class="grain"></div>
+</main>
+<section class="detail" role="dialog" aria-modal="true" aria-labelledby="film-name" hidden>
+ <header class="bar lbl"><button class="close box">CLOSE / 閉じる</button><div class="brand">LEON VASARI<span>FILM ARCHIVE</span></div></header>
+ <div class="spread">
+   <article class="copy">
+     <div class="line"><p class="sub lbl"></p></div>
+     <div class="line"><h2 id="film-name"></h2></div>
+     <div class="line"><p class="meta lbl"></p></div>
+     <div class="line"><p class="synopsis"></p></div>
+     <div class="line"><p class="credit">Written and directed by Leon Vasari. <span lang="ja">監督作品</span></p></div>
+     <div class="line"><button class="watch lbl">WATCH PREVIEW / 予告編を見る</button></div>
+   </article>
+   <svg class="poster" viewBox="0 0 474 900" role="img" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+       <clipPath id="crop"><rect width="474" height="900"/></clipPath>
+       <filter id="ink" filterUnits="userSpaceOnUse" x="-60" y="-60" width="594" height="1020">
+         <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise"/>
+         <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+       </filter>
+       <mask id="blots" maskUnits="userSpaceOnUse" x="0" y="0" width="474" height="900"><g fill="white" filter="url(#ink)"></g></mask>
+     </defs>
+     <g clip-path="url(#crop)" mask="url(#blots)"><image preserveAspectRatio="none"/></g>
+   </svg>
+ </div>
+</section>
+<section class="panel" role="dialog" aria-modal="true" hidden>
+  <header class="bar lbl"><button class="dismiss box">CLOSE / 閉じる</button><div class="brand">LEON VASARI<span>FILM ARCHIVE</span></div></header>
+  <div class="content"></div>
+</section>
+<section class="preview" role="dialog" aria-label="Film preview" aria-modal="true" hidden>
+  <button class="exit lbl box">CLOSE / 閉じる</button>
+  <div class="cinema">
+    <div class="cinema-art"></div>
+    <header><p class="lbl"></p><h2></h2></header><b></b>
+  </div>
+</section>
+<div class="cursor" aria-hidden="true"><span class="lbl">OPEN<br>開く</span></div>
+<script>
+"use strict";
+const SHEET={"covers":["walk/book-covers-d12de9fb113a.webp",1744,2336],"spines":["walk/book-spines-bef5d7e9e251.webp",2688,1152],"fix":["walk/book-fix-1d302b88229f.webp",1520,2688],"fix2":["walk/book-fix2-906f9a9a8b2c.webp",1520,2688]}, CROP={"spine-valley":["spines",266,31,189,1089],"cover-valley":["covers",497,72,344,659],"spine-bluehour":["spines",492,31,189,1089],"cover-bluehour":["covers",914,72,342,659],"spine-river":["fix",197,54,324,2566],"cover-river":["covers",1332,72,344,659],"spine-summer":["spines",937,31,188,1089],"cover-summer":["covers",74,813,344,676],"spine-green":["spines",1157,31,185,1090],"cover-green":["covers",497,815,344,674],"spine-noon":["spines",44,32,184,1088],"cover-noon":["covers",74,72,347,659],"spine-observer":["fix2",371,15,349,2655],"cover-observer":["covers",915,815,342,675],"spine-birds":["spines",1573,31,183,1089],"cover-birds":["covers",1331,815,345,675],"spine-storm":["fix2",808,15,347,2656],"cover-storm":["covers",74,1571,345,681],"spine-tide":["spines",2012,31,188,1089],"cover-tide":["covers",496,1577,343,678],"spine-war":["spines",2236,31,189,1089],"cover-war":["covers",913,1579,343,676],"spine-door":["spines",2462,31,188,1089],"cover-door":["covers",1331,1579,344,677]}, FILMS=[{"id":"valley","title":"The Silent Valley","romaji":"SHIZUKANA TANI","kanji":"静かな谷","year":1958,"genre":"Drama","min":104,"synopsis":"A schoolteacher returns to the mountain village that exiled her father, and finds the valley has kept every one of its secrets."},{"id":"bluehour","title":"The Blue Hour","romaji":"AO NO TOKI","kanji":"青の刻","year":1962,"genre":"Romance","min":97,"synopsis":"Over one long evening in a harbour town, a widow and a stranger trade small lies until the light runs out."},{"id":"river","title":"River of Salt","romaji":"SHIO NO KAWA","kanji":"塩の川","year":1964,"genre":"Drama","min":121,"synopsis":"Two brothers drag a salt barge downriver to a city that no longer wants anything they carry."},{"id":"summer","title":"The Last Summer","romaji":"SAIGO NO NATSU","kanji":"最後の夏","year":1966,"genre":"Drama","min":109,"synopsis":"The summer before the dam floods their village, three friends set fire to everything they cannot take with them."},{"id":"green","title":"The Green Road","romaji":"MIDORI NO MICHI","kanji":"緑の道","year":1969,"genre":"Mystery","min":101,"synopsis":"A surveyor mapping a forest road keeps finding the same footprints, always one day ahead of him."},{"id":"noon","title":"Noon in Ashes","romaji":"HAI NO SHOGO","kanji":"灰の正午","year":1971,"genre":"Western","min":112,"synopsis":"A rider crosses a white desert to settle an old debt, and learns too late who sent him."},{"id":"observer","title":"The Observer","romaji":"KANSATSUSHA","kanji":"観察者","year":1973,"genre":"Thriller","min":96,"synopsis":"A night watchman begins to suspect that the building he guards has started watching him back."},{"id":"birds","title":"The Fallen Birds","romaji":"OCHITA TORI","kanji":"落ちた鳥","year":1975,"genre":"Drama","min":118,"synopsis":"When the birds stop singing over a frontier town, the mayor’s daughter is the only one who goes looking for the reason."},{"id":"storm","title":"Light in the Storm","romaji":"ARASHI NO HI","kanji":"嵐の灯","year":1978,"genre":"Drama","min":127,"synopsis":"A lighthouse keeper and his son wait out a three-day storm with a shipwrecked sailor who will not give his name."},{"id":"tide","title":"The Long Tide","romaji":"NAGAI SHIO","kanji":"長い潮","year":1981,"genre":"Drama","min":99,"synopsis":"A fisherman’s wife counts the tides on the harbour wall while her husband’s boat fails to come home."},{"id":"war","title":"A Quiet War","romaji":"SHIZUKANA SENSO","kanji":"静かな戦争","year":1985,"genre":"Comedy","min":103,"synopsis":"Two neighbours fight a silent war over a garden wall for thirty years, and neither will say how it began."},{"id":"door","title":"Red Door","romaji":"AKAI TOBIRA","kanji":"赤い扉","year":1989,"genre":"Thriller","min":114,"synopsis":"A projectionist follows a reel of unknown film through the corridors of a cinema on its final night."}];
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const embedded = window !== parent;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const main = $("main"), stage = $(".stage"), shelf = $(".shelf"), ring = $(".play");
+const timeline = $(".timeline"), cursor = $(".cursor"), dot = $(".dot");
+const detail = $(".detail"), poster = $(".poster"), panel = $(".panel"), preview = $(".preview");
+const mod = (x,n=12) => ((x%n)+n)%n;
+const rel = (v,s) => mod(v-s+18,36)-18;
+const clamp = n => Math.max(0, Math.min(1,n));
+const smooth = x => x*x*(3-2*x);
+const easing = "cubic-bezier(.2,.8,.2,1)";
+const flip = "cubic-bezier(.76,0,.18,1)";
+const duration = n => reduce.matches ? 1 : n;
+function animate(el,frames,ms,delay=0,ease=easing) {
+  return el.animate(frames,{duration:duration(ms),delay:reduce.matches?0:delay,easing:ease,fill:"both"});
+}
+function create(parent,tag,cls,text) {
+  const el = document.createElement(tag);
+  if(cls) el.className = cls;
+  if(text) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+const preload = Object.entries(SHEET).map(([key,[src]]) => {
+  const img = new Image();
+  img.src = src;
+  create(document.head,"style","","[data-sheet="+key+"]{background-image:url(\""+src+"\")}");
+  return img;
+});
+function crop(el,id) {
+  const [key,x,y,w,h] = CROP[id], [,W,H] = SHEET[key];
+  el.dataset.sheet = key;
+  el.style.backgroundSize = (W/w*100)+"% "+(H/h*100)+"%";
+  el.style.backgroundPosition = (x/(W-w)*100)+"% "+(y/(H-h)*100)+"%";
+}
+const tapes = Array.from({length:36},(_,v) => {
+  const id = FILMS[v%12].id;
+  const el = create(stage,"div","tape");
+  el.dataset.index = v;
+  const sp = create(el,"div","sp"), cv = create(el,"div","cv");
+  crop(sp,"spine-"+id); crop(cv,"cover-"+id);
+  return {v,el,sp,cv,lift:0};
+});
+for(let y=1955;y<=1990;y++) {
+  const tick = document.createElement("i");
+  timeline.insertBefore(tick,dot);
+  tick.style.left = ((y-1955)/35*100)+"%";
+  tick.className = "tick";
+  if(y%5===0) {
+    tick.classList.add("major");
+    create(tick,"span","",String(y));
+  }
+}
+const circles = [[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]].map(([x,y,delay])=>{
+  const el = document.createElementNS("http://www.w3.org/2000/svg","circle");
+  el.setAttribute("cx",x); el.setAttribute("cy",y); el.setAttribute("r",0);
+  $("#blots g").append(el);
+  return {el,delay};
+});
+let H,ws,d,gap,U,X,W,cy;
+let s=17,T=17,active=-1,year=1971,raf=0,last=0,enterTime=-Infinity;
+let hover,drag,closing=false,ink=0,tiltX=0,tiltY=0,enabled=false,wheelTimer;
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,py=my,pointing=false,overButton=false;
+const measureTape = create(stage,"div");
+measureTape.style.height = "var(--H)";
+const scl = u => 1/(1+(Math.abs(u)/U)**1.6);
+const hasModal = () => !detail.hidden || !panel.hidden;
+function measure() {
+  W = innerWidth;
+  H = measureTape.getBoundingClientRect().height;
+  cy = stage.getBoundingClientRect().top;
+  ws = H*142/840; d = H*474/900; gap = H*.035; U = H*(W<768?1.05:1.3);
+  main.style.setProperty("--d",d+"px");
+  main.style.setProperty("--ws",ws+"px");
+  const k = W<768 ? W*.22 : Math.min(innerHeight*.19,W*.125);
+  all(".kanji").forEach(el=>el.style.transform="scale("+k/180+")");
+  X=[0];
+  for(let i=0;i<=3*U;i+=2) X.push(X.at(-1)+2*scl(i+1));
+  paint(performance.now(),.05);
+}
+function label(el,value,dir) {
+  if(!dir || reduce.matches) { el.replaceChildren(); create(el,"span","",value); return; }
+  for(const old of [...el.children]) {
+    const start = getComputedStyle(old).transform;
+    old.getAnimations().forEach(a=>a.cancel());
+    old.setAttribute("aria-hidden","true");
+    animate(old,[{transform:start},{transform:"translateY("+(-dir*105)+"%)"}],650).onfinish=()=>old.remove();
+  }
+  const span=create(el,"span","",value);
+  animate(span,[{transform:"translateY("+(dir*105)+"%)"},{transform:"translateY(0)"}],650);
+}
+function caption(i) {
+  const f=FILMS[i],dir=active<0?0:(Math.sign(T-s)||Math.sign(mod(i-active+6)-6));
+  label($(".name"),f.title,dir);
+  label($(".subtitle"),f.romaji+" / "+f.kanji,dir);
+  label($(".year"),f.year+" \u2014 "+f.genre.toUpperCase(),dir);
+  timeline.setAttribute("aria-valuenow",f.year);
+  timeline.setAttribute("aria-valuetext",f.year+", "+f.title);
+  ring.setAttribute("aria-label","Open "+f.title);
+  const link=/^https?:$/.test(location.protocol) && !["localhost","127.0.0.1"].includes(location.hostname) ? location.href : "";
+  const msg="Leon Vasari | "+f.title+" ("+f.year+")";
+  $(".fb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link)+"&quote="+encodeURIComponent(msg);
+  $(".tw").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(msg)+"&url="+encodeURIComponent(link);
+  active=i;
+}
+function progress(dt,k) { return reduce.matches ? 1 : 1-Math.exp(-dt*k); }
+function paint(now,dt) {
+  s+=(T-s)*progress(dt,drag?.moved?18:5.2);
+  if(Math.abs(T-s)<.0001) s=T;
+  if(Math.abs(s)>48) {
+    const shift=Math.trunc(s/36)*36;
+    s-=shift; T-=shift;
+    if(drag) drag.t-=shift;
+  }
+  const i=mod(Math.round(s));
+  if(active!==i) caption(i);
+  const onCover=pointing && !hasModal() && Math.abs(T-s)<.3 && Math.abs(mx-W/2)<d*.55 && Math.abs(my-cy)<H*.55;
+  const tx=onCover?-(my-cy)/(H/2)*5:0;
+  const ty=onCover?(mx-W/2)/(.55*d)*8:pointing?(mx-W/2)/W*4:0;
+  tiltX+=(tx-tiltX)*progress(dt,7);
+  tiltY+=(ty-tiltY)*progress(dt,7);
+  for(const tape of tapes) {
+    const {el,v,sp,cv}=tape;
+    const r=rel(v,s),dist=Math.abs(r);
+    const B=dist<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)*.5;
+    const u=r*(ws+gap)+(d-ws+gap*1.4)*B;
+    if(Math.abs(u)>1.95*U) { if(!el.hidden) el.hidden=true; continue; }
+    if(el.hidden) el.hidden=false;
+    const lift=hover===el && dist>.5 && !drag && !hasModal()?1:0;
+    tape.lift+=(lift-tape.lift)*progress(dt,12);
+    const o=smooth(Math.max(0,1-dist)),sc=scl(u),k=1/sc;
+    const p=Math.abs(u)/2, j=Math.floor(p);
+    const xsc=Math.sign(u)*(X[j]+(X[j+1]-X[j])*(p-j));
+    const ease=reduce.matches?1:1-(1-clamp((now-enterTime-dist*22)/550))**3;
+    const x=xsc*k*(.9+.1*ease), z=1400*(1-k)+o*H*.1;
+    const y=(H*.21*(1-sc)+o*H*.012-tape.lift*H*.05+(1-ease)*H*.08)*k;
+    const ry=Math.sign(u)*Math.min(1,Math.abs(u)/U)*26*(1-o)-90*o+tiltY*o;
+    const transform="translate3d("+x.toFixed(3)+"px,"+y.toFixed(3)+"px,"+z.toFixed(3)+"px) rotateX("+(tiltX*o).toFixed(3)+"deg) rotateY("+ry.toFixed(3)+"deg)";
+    if(tape.pose===transform) continue;
+    el.style.transform=tape.pose=transform;
+    el.style.zIndex=Math.round(3000+z);
+    sp.style.setProperty("--shade",Math.min(.6,o*.55+(1-sc)*.32).toFixed(3));
+    cv.style.setProperty("--shade",((1-o)*.82).toFixed(3));
+  }
+  const a=mod(Math.floor(s)),f=s-Math.floor(s),y1=FILMS[a].year,y2=FILMS[(a+1)%12].year;
+  const dest=y2<y1?(f<.5?y1:y2):y1+(y2-y1)*f;
+  year+=(dest-year)*(Math.abs(dest-year)>6?1:progress(dt,14));
+  dot.style.left=((year-1955)/35*100).toFixed(4)+"%";
+  ring.style.transform="scale("+(hasModal()?0:smooth(clamp(1-Math.abs(T-s)*3)))+")";
+  if(pointing) {
+    cx+=(mx-cx)*progress(dt,16); py+=(my-py)*progress(dt,16);
+    cursor.style.transform="translate3d("+cx+"px,"+py+"px,0)";
+    cursor.className="cursor "+(onCover?"open":overButton?"btn":hover?"spine":"");
+  }
+  if(ink && now>=ink) {
+    for(const {el,delay} of circles) {
+      const t=clamp((now-ink-delay)/1250);
+      el.setAttribute("r",720*(1-(1-t)**3));
+    }
+    if(now-ink>1670) {
+      $(".poster > g").removeAttribute("mask");
+      ink=0;
+    }
+  }
+}
+function frame(now) {
+  if(!enabled) return;
+  paint(now,Math.min(.05,Math.max(0,(now-last)/1000)));
+  last=now;
+  raf=requestAnimationFrame(frame);
+}
+function activate() {
+  if(enabled) return;
+  enabled=true;
+  enterTime=last=performance.now();
+  measure();
+  raf=requestAnimationFrame(frame);
+}
+function pause() {
+  enabled=false;
+  clearTimeout(wheelTimer);
+  drag=null;
+  T=Math.round(T);
+  cancelAnimationFrame(raf);
+  leaveCursor();
+}
+function lounge() {
+  if(embedded&&enabled) parent.postMessage("lounge","*");
+}
+function go(n) {
+  clearTimeout(wheelTimer);
+  T=Math.round(n);
+}
+function select(i) { go(s+mod(i-s+6)-6); }
+function step(delta) { go(T+delta); }
+function startTape() {
+  return embedded && mod(Math.round(T))===entryFilm && Math.abs(T-s)<.23 && Math.abs(T-Math.round(T))<.01;
+}
+$(".lounge").hidden=!embedded;
+$(".lounge").onclick=lounge;
+$(".prev").onclick=()=>step(-1);
+$(".next").onclick=()=>step(1);
+$("main .brand").onclick=()=>select(5);
+ring.onclick=openDetail;
+function leaveCursor() {
+  hover=null; pointing=false;
+  document.documentElement.classList.remove("pointing");
+}
+document.addEventListener("pointerleave",leaveCursor);
+document.addEventListener("pointermove",e=>{
+  if(!enabled||e.pointerType==="touch") return;
+  mx=e.clientX; my=e.clientY;
+  if(!pointing) {
+    cx=mx;py=my;pointing=true;
+    document.documentElement.classList.add("pointing");
+  }
+  hover=e.target.closest(".tape");
+  overButton=!!e.target.closest("button,a,.timeline");
+});
+main.addEventListener("pointerdown",e=>{
+  if(!enabled || !e.isPrimary || e.button!==0 || e.target.closest("button,a,.timeline")) return;
+  clearTimeout(wheelTimer);
+  drag={x:e.clientX,y:e.clientY,t:T,id:e.pointerId,el:e.target.closest(".tape"),moved:false};
+  main.setPointerCapture(e.pointerId);
+});
+main.addEventListener("pointermove",e=>{
+  if(!drag||e.pointerId!==drag.id) return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved && Math.max(Math.abs(dx),Math.abs(dy))>5) {
+    drag.moved=true;
+    drag.vertical=Math.abs(dy)>Math.abs(dx);
+    drag.back=drag.vertical && dy>0 && startTape();
+  }
+  if(!drag.moved||drag.back) return;
+  T=drag.t-(drag.vertical?dy:dx)/(ws+gap);
+});
+main.addEventListener("pointerup",e=>{
+  if(!drag||e.pointerId!==drag.id) return;
+  const tap=drag;
+  drag=null;
+  if(tap.back && e.clientY-tap.y>44) { lounge(); return; }
+  if(tap.moved || !tap.el) { go(T); return; }
+  const r=rel(+tap.el.dataset.index,s);
+  if(Math.abs(r)<.5) openDetail();
+  else go(T+r);
+});
+main.addEventListener("pointercancel",()=>{drag=null;go(T);});
+let wheelLast=-Infinity;
+window.addEventListener("wheel",e=>{
+  if(!enabled||hasModal()||e.ctrlKey||drag) return;
+  e.preventDefault();
+  const vertical=Math.abs(e.deltaY)>=Math.abs(e.deltaX);
+  const delta=(vertical?e.deltaY:e.deltaX)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+  if(!delta) return;
+  const now=performance.now(),fresh=now-wheelLast>165;
+  wheelLast=now;
+  if(vertical&&delta<0&&startTape()) {
+    if(fresh) lounge();
+    return;
+  }
+  const change=Math.sign(delta)*Math.min(1.6,Math.abs(delta)/(ws+gap)*.5);
+  const home=T-mod(T-entryFilm);
+  T=embedded && vertical && change<0 && home<T && T+change<home ? home : T+change;
+  clearTimeout(wheelTimer);
+  wheelTimer=setTimeout(()=>go(T),160);
+},{passive:false});
+function seek(e) {
+  const rect=timeline.getBoundingClientRect();
+  const y=1955+clamp((e.clientX-rect.left)/rect.width)*35;
+  let best=0;
+  FILMS.forEach((f,i)=>{ if(Math.abs(f.year-y)<Math.abs(FILMS[best].year-y)) best=i; });
+  select(best);
+}
+timeline.onpointerdown=e=>{timeline.setPointerCapture(e.pointerId);seek(e);};
+timeline.onpointermove=e=>{if(timeline.hasPointerCapture(e.pointerId)) seek(e);};
+window.addEventListener("keydown",e=>{
+  if(!enabled) return;
+  if(e.key==="Escape") {
+    e.preventDefault();
+    if(!preview.hidden) endPreview();
+    else if(!detail.hidden) closeDetail();
+    else if(!panel.hidden) hidePanel();
+    else lounge();
+    return;
+  }
+  if(hasModal()) return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight") { e.preventDefault();step(e.key==="ArrowLeft"?-1:1); }
+  else if(e.key==="Enter" && !e.target.closest("button,a")) { e.preventDefault();openDetail(); }
+  else if(e.key==="Home") select(0);
+  else if(e.key==="End") select(11);
+});
+
+// Only the active tape's front face determines the paper transition.
+function coverClip() {
+  const rect=tapes[mod(Math.round(s),36)].cv.getBoundingClientRect();
+  return "inset("+[rect.top,W-rect.right,innerHeight-rect.bottom,rect.left].join("px ")+"px round 3px)";
+}
+function posterCrop(f) {
+  const [key,x,y,w,h]=CROP["cover-"+f.id], [src,W,H]=SHEET[key];
+  const image=$(".poster image");
+  if(!image.hasAttribute("href")) image.setAttribute("href",src);
+  for(const [attr,val] of Object.entries({x:-x*474/w,y:-y*900/h,width:W*474/w,height:H*900/h})) image.setAttribute(attr,val);
+  poster.setAttribute("aria-label",f.title+" cover");
+  circles.forEach(({el})=>el.setAttribute("r",0));
+  $(".poster > g").setAttribute("mask","url(#blots)");
+}
+let restore;
+function openDetail() {
+  if(hasModal()||closing||!enabled) return;
+  go(s);
+  const f=FILMS[mod(T)], clip=coverClip();
+  $(".sub").textContent=f.romaji+" / "+f.kanji;
+  $("#film-name").textContent=f.title;
+  $(".meta").textContent=f.year+" / "+f.genre+" / "+f.min+" min";
+  $(".synopsis").textContent=f.synopsis;
+  posterCrop(f);
+  restore=document.activeElement;
+  main.inert=true;
+  detail.hidden=false;
+  $(".spread").scrollTop=0;
+  $(".close").focus({preventScroll:true});
+  animate(detail,[{clipPath:clip},{clipPath:"inset(0px round 0px)"}],1050,0,flip);
+  all(".line > *").forEach((el,i)=>animate(el,[{transform:"translateY(110%)"},{transform:"translateY(0)"}],900,620+i*75));
+  ink=performance.now()+(reduce.matches?-5000:520);
+}
+$(".close").onclick=closeDetail;
+let openedFromShelf=false;
+function closeDetail() {
+  if(closing||detail.hidden) return;
+  if(embedded&&openedFromShelf) {
+    openedFromShelf=false;
+    lounge();
+    return;
+  }
+  closing=true;
+  const current=getComputedStyle(detail).clipPath;
+  detail.getAnimations().forEach(a=>a.cancel());
+  animate(detail,[{clipPath:current},{clipPath:coverClip()}],850,0,flip).onfinish=()=>{
+    detail.hidden=true;
+    detail.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    closing=false;
+    ink=0;
+    main.inert=false;
+    (restore===document.body?ring:restore)?.focus({preventScroll:true});
+  };
+}
+function endPreview() {
+  preview.hidden=true;
+  preview.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  detail.inert=false;
+  $(".watch").focus({preventScroll:true});
+}
+$(".watch").onclick=()=>{
+  if(closing) return;
+  const film=FILMS[active], art=$(".cinema-art");
+  detail.inert=true;
+  preview.hidden=false;
+  $(".exit").focus({preventScroll:true});
+  crop(art,"cover-"+film.id);
+  art.style.aspectRatio="474 / 900";
+  $(".cinema p").textContent="A Leon Vasari film / "+film.year;
+  $(".cinema h2").textContent=film.title;
+  if(reduce.matches) return;
+  animate(preview,[{clipPath:"inset(50% 0)"},{clipPath:"inset(0% 0)"}],560);
+  animate(art,[{transform:"translateY(-39%) scale(1.12)"},{transform:"translateY(-65%) scale(1.04)"}],9000,0,"linear");
+  animate($(".cinema header"),[{clipPath:"inset(100% 0 0)"},{clipPath:"inset(0% 0 0)"}],1100,1100);
+  animate($(".cinema b"),[{transform:"scaleX(0)"},{transform:"scaleX(1)"}],9000,0,"linear").onfinish=endPreview;
+};
+$(".exit").onclick=endPreview;
+function hidePanel() {
+  panel.hidden=true;
+  main.inert=false;
+  restore?.focus({preventScroll:true});
+}
+$(".dismiss").onclick=hidePanel;
+function showPanel(name) {
+  if(panel.hidden) restore=document.activeElement;
+  panel.hidden=false;
+  panel.setAttribute("aria-label",name);
+  main.inert=true;
+  const content=$(".content");
+  content.replaceChildren();
+  content.scrollTop=0;
+  if(name==="Menu") {
+    for(const text of ["Films","About","Journal"]) create(content,"button","menu-entry",text).onclick=()=>showPanel(text);
+    if(embedded) create(content,"button","menu-entry","Bookshelf").onclick=()=>{hidePanel();lounge();};
+  } else {
+    create(content,"h2","",name);
+    if(name==="Films") {
+      FILMS.forEach((f,i)=>{
+        const btn=create(content,"button","entry");
+        create(btn,"b","lbl",String(f.year));
+        create(btn,"strong","",f.title);
+        create(btn,"span","",f.kanji);
+        btn.onclick=()=>{hidePanel();select(i);};
+      });
+    } else if(name==="About") {
+      create(content,"p","","Leon Vasari made twelve films between 1958 and 1989. They begin with a schoolteacher returning to the valley that exiled her father. They end with a projectionist alone in a cinema on its final night.");
+      create(content,"p","","The tapes gathered here belong to the library at Deepfrost, on Kvitfjord.");
+    } else {
+      for(const [i,note] of [[11,"On the last evening we recorded the room after the audience left. There was a click, every nine seconds, as the loose end of the film struck the projector."],[5,"The desert was not white when we arrived. We waited for the sun to climb high enough to erase the shadows beneath the rider."],[1,"The harbour lights came on at a different time each evening. We shot the scene in one take."]]) {
+        const f=FILMS[i];
+        create(content,"h3","lbl",f.year+" / "+f.title);
+        create(content,"p","",note);
+      }
+    }
+  }
+  $(".dismiss").focus({preventScroll:true});
+  animate(content,[{clipPath:"inset(0 0 100%)"},{clipPath:"inset(0 0 0%)"}],510);
+}
+all("[data-panel]").forEach(btn=>btn.onclick=()=>showPanel(btn.dataset.panel));
+window.addEventListener("resize",measure);
+// A shelf selection can arrive either side of the iframe's activation.
+let entryFilm=5, pendingFilm;
+function focusFilm(request) {
+  openedFromShelf=request.detail===true;
+  pendingFilm=null;
+  drag=null;
+  clearTimeout(wheelTimer);
+  leaveCursor();
+  for(const layer of [panel,detail,preview]) {
+    layer.hidden=true;
+    layer.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  }
+  main.inert=detail.inert=closing=false;
+  ink=tiltX=tiltY=0;
+  entryFilm=request.index;
+  s=T=FILMS.length+entryFilm;
+  year=FILMS[entryFilm].year;
+  active=-1;
+  measure();
+  ring.focus({preventScroll:true});
+  if(request.detail===true) openDetail();
+}
+window.addEventListener("message",e=>{
+  if(e.source!==parent||!embedded) return;
+  if(e.data==="activate") {
+    activate();
+    if(pendingFilm) focusFilm(pendingFilm);
+  }
+  if(e.data?.type==="focus-film") {
+    const {index}=e.data;
+    if(!Number.isInteger(index)||index<0||index>=FILMS.length) return;
+    if(enabled) focusFilm(e.data);
+    else pendingFilm=e.data;
+  }
+  if(e.data==="pause") pause();
+});
+measure();
+if(embedded) parent.postMessage("ready","*");
+else activate();
+</script>
+</body>
+</html>

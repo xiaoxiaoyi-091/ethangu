@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ethan Gu · Deepfrost</title>
+  <meta name="description" content="Step inside Deepfrost, Ethan Gu’s interactive portfolio of films, games and experiments beside a frozen fjord.">
+  <meta name="theme-color" content="#121821">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2395afd2' d='M3 21V9l9-6 9 6v12h-6v-7H9v7z'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/plate.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/archivo.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/italianno.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="portfolio.js?v=178333484ffe"></script>
+  <script defer src="walk/motion-90fe8ece25b8.js"></script>
+  <script defer src="walk/house-e530e96e0f4a.js"></script>
+</head>
+<body>
+  <div class="loader" role="progressbar" aria-label="Loading the house" aria-valuenow="0">
+    <div class="loader-mark" aria-hidden="true">
+      <span class="wide">DEEP</span>
+      <span class="ink script"><span>frost</span><span class="lit">frost</span></span>
+    </div>
+    <span class="percent">0%</span>
+  </div>
+
+  <main class="deck">
+    <div class="view">
+      <section id="top" aria-label="Deepfrost">
+        <img class="plate" src="assets/plate.webp" fetchpriority="high" alt="A black timber cabin glowing beside the frozen Kvitfjord, under a ridge of snow.">
+        <canvas aria-hidden="true"></canvas>
+
+        <div class="facts-layer">
+          <dl class="facts" id="facts" tabindex="-1">
+            <div><dt>Location:</dt><dd>Kvitfjord, Norwegian Arctic</dd></div>
+            <div><dt>Sleeps:</dt><dd>4 in 2 bedrooms</dd></div>
+            <div><dt>Area:</dt><dd>120 m&sup2;</dd></div>
+            <div><dt>Stay:</dt><dd>Whole house, self check-in</dd></div>
+          </dl>
+        </div>
+
+        <h1>
+          <span class="sky">
+            <span class="deep-art wide"><span class="mask"><span>DEEP</span></span></span>
+          </span>
+          <span class="frost-art script"><span class="mask"><span>frost</span></span></span>
+          <span class="sr-only">A cabin over Kvitfjord, built for the winter.</span>
+        </h1>
+
+        <header>
+          <nav aria-label="Primary">
+            <span class="nav-slider" aria-hidden="true"></span>
+            <a class="pill" href="#top" aria-current="location">Home</a>
+            <a class="pill enter" href="#lounge">Lounge</a>
+            <button class="pill films-link" data-stop="library">Bookshelf</button>
+            <button class="pill" data-stop="gallery">Gaming</button>
+            <button class="pill" data-stop="gym">Gym</button>
+            <button class="pill" data-stop="cinema">Cinema</button>
+          </nav>
+          <a class="brand" href="#top" aria-label="Deepfrost, Nordkyn">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/>
+            </svg>
+            <span>Deepfrost<small>Nordkyn</small></span>
+          </a>
+          <div class="links">
+            <button class="profile-link" hidden aria-haspopup="dialog">About</button>
+            <button class="contact-link" hidden aria-haspopup="dialog">Contact</button>
+            <a href="#social" data-social-link>Connect
+              <svg width="30" height="14" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M0 6h22M17 1l5 5-5 5"/>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <div class="outside">
+          <div class="hint-layer"><p class="hint">Scroll to go in through the glass.</p></div>
+          <div class="spot-layer">
+            <a class="enter hotspot" href="#lounge"><i></i><span>The lounge</span></a>
+          </div>
+        </div>
+
+        <div id="lounge" aria-live="polite">
+          <article class="room lounge" aria-labelledby="living-name" inert>
+            <h2 id="living-name">The lounge <span>46 m&sup2;</span></h2>
+            <p class="lead">Eleven metres of glass facing north up the fjord.</p>
+            <p>Browse the reading room, then take the stairs up to the gaming room, gym and cinema.</p>
+            <div class="actions">
+              <button class="pill" data-walk="bath">Walk to the bath</button>
+              <button class="pill" data-walk="kitchen">Go to the kitchen</button>
+            </div>
+            <button class="collection" data-stop="library">
+              <span class="sleeves" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>The bookshelf<small>Scroll to browse &middot; 12 films</small></span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v16m-7-7 7 7 7-7"/>
+              </svg>
+            </button>
+            <div class="loading" data-for="bath" hidden role="progressbar" aria-label="Loading the bath walk">
+              Loading the walk <span><i></i></span><output>0%</output>
+            </div>
+            <div class="loading" data-for="kitchen" hidden role="progressbar" aria-label="Loading the kitchen walk">
+              Loading the walk <span><i></i></span><output>0%</output>
+            </div>
+            <p class="error" role="status" hidden></p>
+          </article>
+          <article class="room bath" aria-labelledby="bath-name" inert>
+            <h2 id="bath-name">The bath <span>14 m&sup2;</span></h2>
+            <p class="lead">The tub sees the fjord.</p>
+            <p>A stone bath under a wall of glass, a candle lit, the snow falling outside.</p>
+            <div class="actions">
+              <button class="pill back">
+                <svg width="22" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M24 6H2M7 1L2 6l5 5"/>
+                </svg>Back to the lounge
+              </button>
+            </div>
+          </article>
+          <article class="room kitchen" aria-labelledby="kitchen-name" inert>
+            <h2 id="kitchen-name">The kitchen <span>22 m&sup2;</span></h2>
+            <p class="lead">The island seats four, under brass.</p>
+            <p>A window runs the length of the worktop, with the fjord just outside it.</p>
+            <div class="actions">
+              <button class="pill back">
+                <svg width="22" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M24 6H2M7 1L2 6l5 5"/>
+                </svg>Back to the lounge
+              </button>
+            </div>
+          </article>
+        </div>
+        <div class="wing" hidden>
+          <div class="wing-shade"></div>
+          <div class="level-meter" aria-hidden="true"><span>01</span><i></i><span>02</span></div>
+          <div class="equipment" hidden lang="zh-CN">
+            <button data-train="row"><span>划船机</span></button>
+            <button data-train="curl"><span>哑铃弯举</span></button>
+            <button data-train="squat"><span>壶铃深蹲</span></button>
+            <button data-train="press"><span>卧推凳</span></button>
+          </div>
+          <div class="mounted shelf" role="group" aria-label="Film bookshelf"></div>
+          <button class="mounted picture" lang="zh-CN" aria-haspopup="dialog" aria-label="打开游戏大厅">EthanGu Arcade</button>
+          <div class="mounted screen">
+            <video playsinline loop muted preload="none" aria-label="Deepfrost, a film of the house"></video>
+            <button class="play-film" aria-label="Play the film"><span></span></button>
+          </div>
+          <div class="room-tools" data-tools="library">
+            <button class="round book-prev" aria-label="Previous book">←</button>
+            <button class="book-info" aria-haspopup="dialog"><strong></strong><small></small></button>
+            <button class="round book-next" aria-label="Next book">→</button>
+          </div>
+          <div class="room-tools" data-tools="gallery" hidden>
+            <button class="round art-prev" aria-label="上一款游戏" title="上一款游戏">←</button>
+            <button class="start-game" lang="zh-CN" aria-haspopup="dialog">进入游戏大厅</button>
+            <button class="round art-next" aria-label="下一款游戏" title="下一款游戏">→</button>
+            <button class="works-link" lang="zh-CN" aria-haspopup="dialog" hidden>全部作品 ↗</button>
+          </div>
+          <div class="room-tools" data-tools="gym" hidden>
+            <button class="start-training" lang="zh-CN">3D 训练</button>
+            <output class="chrono">00:00</output>
+            <button class="train">Start timer</button>
+            <button class="round reset-clock" aria-label="Reset timer">↺</button>
+            <button class="open-gym" hidden>PeakForm ↗</button>
+          </div>
+          <div class="room-tools" data-tools="cinema" hidden>
+            <button class="movie-toggle">Play film</button>
+            <button class="movie-full" aria-label="Expand film">Expand</button>
+            <a class="movie-source" hidden href="https://github.com/xiaoxiaoyi-091/ethangu/releases/download/whalesong-v1/Whalesong-source.zip" download="Whalesong-source.zip" aria-label="Download Whalesong source files (ZIP)">Source ↗</a>
+            <button class="open-game" lang="zh-CN" aria-haspopup="dialog">游戏大厅</button>
+          </div>
+          <div class="room-label"><small></small><strong></strong></div>
+          <button class="tour-next"><span></span><b>↓</b></button>
+        </div>
+      </section>
+      <span class="dim" aria-hidden="true"></span>
+    </div>
+  </main>
+  <dialog class="archive" aria-label="Leon Vasari film archive">
+    <iframe title="Leon Vasari film archive" allow="fullscreen"></iframe>
+  </dialog>
+  <dialog class="works" aria-label="Selected works">
+    <div class="work-heading"><b>Selected works</b><select id="categories" aria-label="分类" hidden></select><output></output>
+      <button class="work-close" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="work-stage">
+      <button title="Previous" aria-label="Previous" class="work-prev"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="work-media"></div>
+      <button title="Next" aria-label="Next" class="work-next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="work-info" aria-live="polite">
+      <h2></h2>
+      <div class="whalesong-credits" hidden>
+        <span>原创三维动画 · 75 秒</span>
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>
+        <a href="https://github.com/xiaoxiaoyi-091/ethangu/releases/download/whalesong-v1/Whalesong-source.zip" download="Whalesong-source.zip">开源工程 ↓</a>
+      </div>
+      <p></p>
+    </div>
+    <div class="work-rail"></div>
+  </dialog>
+  <dialog class="contact" lang="zh-CN" aria-label="联系名片">
+    <button type="button" class="contact-close" aria-label="关闭联系名片" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="contact-body"></div>
+  </dialog>
+  <dialog class="profile" lang="zh-CN" aria-label="个人主页">
+    <div class="profile-top">
+      <strong>个人主页</strong>
+      <button class="go-works" hidden>查看作品</button>
+      <button class="profile-close" title="关闭" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="resume"><div class="bio"></div><div class="sections"></div></div>
+  </dialog>
+</body>
+</html>
